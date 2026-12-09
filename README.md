@@ -67,6 +67,18 @@ biasa, selesaikan pemasangannya, kemudian login:
 Get-Process msiexec -ErrorAction SilentlyContinue | Stop-Process -Force; Invoke-WebRequest 'https://pkgs.tailscale.com/stable/tailscale-setup-latest-amd64.msi' -OutFile "$env:USERPROFILE\Downloads\tailscale-setup.msi" -UseBasicParsing; Start-Process "$env:USERPROFILE\Downloads\tailscale-setup.msi" -Wait; & 'C:\Program Files\Tailscale\tailscale.exe' up; & 'C:\Program Files\Tailscale\tailscale.exe' ip -4
 ```
 
+Kalau unduhan di PowerShell berhenti tidak bergerak lebih dari 3 menit,
+tekan Ctrl+C untuk membatalkannya, lalu unduh installer Tailscale lewat
+browser dari tautan resmi ini dan jalankan berkasnya:
+
+<https://pkgs.tailscale.com/stable/tailscale-setup-latest-amd64.msi>
+
+Sesudah pemasangan selesai, login dan tampilkan alamat Tailscale:
+
+```powershell
+& 'C:\Program Files\Tailscale\tailscale.exe' up; & 'C:\Program Files\Tailscale\tailscale.exe' ip -4
+```
+
 ## Hapus bersih server Windows
 
 Buka PowerShell sebagai administrator, salin perintah ini, tempel, lalu
