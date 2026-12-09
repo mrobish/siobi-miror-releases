@@ -48,6 +48,16 @@ folder `windows` atau perintah salin-tempel di atas.
 Menjalankan installer lagi di komputer yang sudah terpasang aman:
 TightVNC dipasang ulang, kata sandi diganti, aturan firewall dibuat ulang.
 
+## Cek pemasangan Tailscale yang macet
+
+Kalau installer berhenti lama di tulisan "Memasang Tailscale...", jangan
+tutup jendelanya. Buka PowerShell baru sebagai administrator, salin
+perintah ini, tempel, lalu tekan Enter.
+
+```powershell
+Test-Path 'C:\Program Files\Tailscale\tailscale.exe'; Get-Service Tailscale -ErrorAction SilentlyContinue; Get-Process msiexec -ErrorAction SilentlyContinue | Select-Object Id,CPU,StartTime
+```
+
 ## Hapus bersih server Windows
 
 Buka PowerShell sebagai administrator, salin perintah ini, tempel, lalu
