@@ -3,13 +3,54 @@
 Klien VNC untuk tablet Android: menampilkan dan mengendalikan layar laptop
 Windows dan Linux lewat jaringan lokal atau Tailscale.
 
-## Unduh
+**mrobis Studio** - since 2023
+
+## Unduh aplikasi tablet
 
 Unduh APK resmi dari halaman
 [Releases](https://github.com/mrobish/siobi-miror-releases/releases).
 Pasang APK di tablet Android, lalu tambahkan host laptop yang menjalankan
-server VNC (Windows: TightVNC/UltraVNC, Linux Wayland/Hyprland: wayvnc,
-Linux X11: x11vnc).
+server VNC.
+
+## Pasang server di Windows
+
+Cara tercepat: buka PowerShell di komputer Windows, salin perintah ini,
+tempel, lalu tekan Enter.
+
+```powershell
+irm https://raw.githubusercontent.com/mrobish/siobi-miror-releases/main/windows/pasang-siobi-miror-windows.ps1 -OutFile pasang-siobi-miror-windows.ps1; irm https://raw.githubusercontent.com/mrobish/siobi-miror-releases/main/windows/pasang-siobi-miror-windows.bat -OutFile pasang-siobi-miror-windows.bat; .\pasang-siobi-miror-windows.bat
+```
+
+Installer akan:
+
+1. Meminta hak administrator.
+2. Meminta kata sandi VNC 6-8 karakter.
+3. Mengunduh TightVNC resmi, memeriksa tanda tangan digitalnya, lalu
+   memasangnya sebagai layanan latar yang menyala otomatis.
+4. Membuka port 5900 hanya untuk jaringan lokal dan Tailscale.
+5. Menawarkan memasang dan mengaktifkan Tailscale. Tekan Enter untuk ya,
+   lalu login akun Tailscale di browser yang terbuka.
+
+Di akhir, installer menampilkan alamat komputer ini. Masukkan alamat itu
+ke aplikasi siobi miror di tablet, port 5900, dengan kata sandi yang dibuat
+saat pemasangan. Alamat Tailscale (awalan 100.) bisa dipakai dari jaringan
+mana pun, termasuk lewat hotspot HP.
+
+Berkas installer juga bisa diunduh manual dari folder
+[windows](windows/): `pasang-siobi-miror-windows.bat` dan
+`pasang-siobi-miror-windows.ps1`. Simpan keduanya di folder yang sama,
+lalu klik dua kali berkas `.bat`.
+
+Catatan: berkas skrip yang menempel sebagai aset di rilis lama bisa
+tertinggal dari versi terbaru. Untuk installer Windows, selalu ambil dari
+folder `windows` atau perintah salin-tempel di atas.
+
+Menjalankan installer lagi di komputer yang sudah terpasang aman:
+TightVNC dipasang ulang, kata sandi diganti, aturan firewall dibuat ulang.
+
+## Server di Linux
+
+Linux Wayland/Hyprland: wayvnc. Linux X11: x11vnc.
 
 Gunakan hanya di jaringan lokal atau Tailscale. Jangan membuka port VNC
 (5900) ke internet publik.
