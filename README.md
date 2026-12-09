@@ -48,6 +48,19 @@ folder `windows` atau perintah salin-tempel di atas.
 Menjalankan installer lagi di komputer yang sudah terpasang aman:
 TightVNC dipasang ulang, kata sandi diganti, aturan firewall dibuat ulang.
 
+## Hapus bersih server Windows
+
+Buka PowerShell sebagai administrator, salin perintah ini, tempel, lalu
+tekan Enter. Perintah ini menghapus TightVNC beserta layanannya dan aturan
+firewall siobi miror.
+
+```powershell
+$app = Get-ItemProperty 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*','HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*' -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -like 'TightVNC*' } | Select-Object -First 1; if ($app) { Start-Process msiexec.exe -ArgumentList @('/x', $app.PSChildName, '/quiet', '/norestart') -Wait }; Get-NetFirewallRule -DisplayName 'siobi miror VNC' -ErrorAction SilentlyContinue | Remove-NetFirewallRule; if (Get-Service tvnserver -ErrorAction SilentlyContinue) { 'Layanan tvnserver masih ada, coba restart komputer.' } else { 'Bersih. Server siobi miror sudah terhapus.' }
+```
+
+Tailscale tidak ikut terhapus. Hapus Tailscale lewat
+Settings > Apps > Installed apps bila memang tidak dipakai lagi.
+
 ## Server di Linux
 
 Linux Wayland/Hyprland: wayvnc. Linux X11: x11vnc.
