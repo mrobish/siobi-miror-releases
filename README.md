@@ -58,6 +58,15 @@ perintah ini, tempel, lalu tekan Enter.
 Test-Path 'C:\Program Files\Tailscale\tailscale.exe'; Get-Service Tailscale -ErrorAction SilentlyContinue; Get-Process msiexec -ErrorAction SilentlyContinue | Select-Object Id,CPU,StartTime
 ```
 
+Kalau hasil cek menunjukkan `True` tetapi proses `msiexec` sudah berjalan
+lebih dari 10 menit, pemasangan diam-diamnya macet. Hentikan proses itu
+lalu jalankan installer Tailscale yang sudah terunduh dengan tampilan
+biasa, selesaikan pemasangannya, kemudian login:
+
+```powershell
+Get-Process msiexec -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Process "$env:TEMP\tailscale-setup-latest-amd64.msi" -Wait; & 'C:\Program Files\Tailscale\tailscale.exe' up; & 'C:\Program Files\Tailscale\tailscale.exe' ip -4
+```
+
 ## Hapus bersih server Windows
 
 Buka PowerShell sebagai administrator, salin perintah ini, tempel, lalu
